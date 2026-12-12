@@ -382,7 +382,7 @@ class Player:
         self._post(Quartz.kCGEventLeftMouseUp, pt)
         time.sleep(self.delay)
 
-    def drag(self, a, b, steps=2):
+    def drag(self, a, b, steps=3):
         import Quartz
         self._post(Quartz.kCGEventLeftMouseDown, a)
         time.sleep(self.delay)
@@ -660,7 +660,7 @@ def play_anagrams(letters, ad, trie, args, player):
             player.tap(tiles[k])
         player.tap(enter)
         played += 1
-        time.sleep(max(0.02, args.delay * 4))
+        time.sleep(max(0.06, args.delay * 4))
     print(f"Entered {played} words.")
 
 
@@ -673,7 +673,7 @@ def main():
                     help='solve Word Bites, e.g. "a t er s/t in o" (ab = side by side, a/b = stacked)')
     ap.add_argument("--snap", metavar="NAME", help="save a screenshot of iPhone Mirroring to screens/NAME.png")
     ap.add_argument("--play", action="store_true", help="play the words in automatically")
-    ap.add_argument("--delay", type=float, default=0.005, help="seconds between input steps with --play (raise it if moves get missed)")
+    ap.add_argument("--delay", type=float, default=0.015, help="seconds between input steps with --play (raise it if moves get missed)")
     ap.add_argument("--limit", type=int, default=80, help="max words to print (0 = all)")
     ap.add_argument("--words", default=os.path.join(HERE, "words.txt"), help="word list file")
     ap.add_argument("--debug", nargs="?", const=os.path.join(HERE, "debug"), help="save debug images")
