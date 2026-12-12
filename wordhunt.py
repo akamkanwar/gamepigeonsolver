@@ -382,16 +382,20 @@ class Player:
         self._post(Quartz.kCGEventLeftMouseUp, pt)
         time.sleep(self.delay)
 
-    def drag(self, a, b, steps=3):
+    def drag(self, a, b, steps=8, delay=0.03):
+        """Word Bites piece move, at the original (reliable) speed."""
         import Quartz
+        self._post(Quartz.kCGEventMouseMoved, a)
+        time.sleep(delay)
         self._post(Quartz.kCGEventLeftMouseDown, a)
-        time.sleep(self.delay)
+        time.sleep(delay * 3)
         for i in range(1, steps + 1):
             p = (a[0] + (b[0] - a[0]) * i / steps, a[1] + (b[1] - a[1]) * i / steps)
             self._post(Quartz.kCGEventLeftMouseDragged, p)
-            time.sleep(self.delay)
+            time.sleep(delay)
+        time.sleep(delay * 2)
         self._post(Quartz.kCGEventLeftMouseUp, b)
-        time.sleep(self.delay)
+        time.sleep(delay * 3)
 
     def _post(self, kind, pt):
         import Quartz
@@ -611,7 +615,7 @@ def play_wordbites(pieces, bd, trie, args, player):
         if _stopped(player):
             break
         best = None
-        for k, w in enumerate(todo[:15]):
+        for k, w in enumerate(todo[:40]):
             d, path = found[w]
             moves = wordgames.plan_word(d, path, pieces, positions)
             if moves is None:
@@ -621,7 +625,7 @@ def play_wordbites(pieces, bd, trie, args, player):
             if best is None or score > best[0]:
                 best = (score, k, moves)
         if best is None:
-            todo = todo[15:]
+            todo = todo[40:]
             continue
         _, k, moves = best
         todo.pop(k)
